@@ -1,0 +1,64 @@
+print_note:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: bongskriver
+    text:
+      required: true
+      example: "Middag kl. 18!"
+      selector:
+        text:
+          multiline: true
+    title:
+      selector:
+        text:
+    size:
+      default: vanlig
+      selector:
+        select:
+          translation_key: size
+          options:
+            - vanlig
+            - stor
+            - enorm
+    symbol:
+      selector:
+        select:
+          translation_key: symbol
+          options:
+            - hjerte
+            - stjerne
+            - sol
+            - smil
+    sender:
+      example: "Home Assistant"
+      selector:
+        text:
+
+set_schedule:
+  fields:
+    config_entry_id:
+      selector:
+        config_entry:
+          integration: bongskriver
+    enabled:
+      selector:
+        boolean:
+    time:
+      example: "06:30"
+      selector:
+        time:
+    days:
+      selector:
+        select:
+          multiple: true
+          translation_key: days
+          options:
+            - mon
+            - tue
+            - wed
+            - thu
+            - fri
+            - sat
+            - sun

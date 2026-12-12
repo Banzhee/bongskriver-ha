@@ -1,0 +1,216 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Koble til Bongskriver",
+        "description": "Adressen til Bongskriver-serveren, f.eks. https://bongskriver.halvarp.no.",
+        "data": {
+          "url": "Adresse",
+          "api_token": "API-nøkkel",
+          "verify_ssl": "Sjekk sertifikatet"
+        },
+        "data_description": {
+          "url": "Med http:// eller https://. Uten blir https:// brukt.",
+          "api_token": "BONGSKRIVER_TOKEN fra /etc/bongskriver.env. La feltet stå tomt hvis serveren ikke bruker nøkkel.",
+          "verify_ssl": "La være av når Caddy bruker den lokale sertifikatutstederen (tls internal)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "Ny API-nøkkel",
+        "description": "Bongskriver på {url} avviste API-nøkkelen. Skriv inn den som står i BONGSKRIVER_TOKEN på serveren.",
+        "data": {
+          "api_token": "API-nøkkel"
+        }
+      },
+      "reconfigure": {
+        "title": "Endre tilkoblingen",
+        "data": {
+          "url": "Adresse",
+          "api_token": "API-nøkkel",
+          "verify_ssl": "Sjekk sertifikatet"
+        },
+        "data_description": {
+          "url": "Med http:// eller https://. Uten blir https:// brukt.",
+          "api_token": "BONGSKRIVER_TOKEN fra /etc/bongskriver.env. La feltet stå tomt hvis serveren ikke bruker nøkkel.",
+          "verify_ssl": "La være av når Caddy bruker den lokale sertifikatutstederen (tls internal)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Fikk ikke kontakt med Bongskriver. Sjekk adressen, og at serveren kjører.",
+      "invalid_auth": "Bongskriver avviste API-nøkkelen.",
+      "invalid_url": "Ugyldig adresse.",
+      "not_bongskriver": "Adressen svarer, men det er ikke Bongskriver.",
+      "unknown": "Uventet feil. Se loggen."
+    },
+    "abort": {
+      "already_configured": "Denne Bongskriver-serveren er allerede lagt til.",
+      "reauth_successful": "API-nøkkelen er oppdatert.",
+      "reconfigure_successful": "Tilkoblingen er oppdatert."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Tilkobling"
+      },
+      "print_problem": {
+        "name": "Utskriftsfeil",
+        "state_attributes": {
+          "message": {
+            "name": "Melding"
+          }
+        }
+      }
+    },
+    "button": {
+      "print_receipt": {
+        "name": "Skriv ut bongen"
+      },
+      "print_shopping_list": {
+        "name": "Skriv ut handlelisten"
+      }
+    },
+    "image": {
+      "last_receipt": {
+        "name": "Siste bong"
+      }
+    },
+    "sensor": {
+      "next_print": {
+        "name": "Neste utskrift"
+      },
+      "last_print": {
+        "name": "Siste utskrift",
+        "state_attributes": {
+          "ok": {
+            "name": "Vellykket"
+          },
+          "message": {
+            "name": "Melding"
+          },
+          "source": {
+            "name": "Kilde"
+          }
+        }
+      }
+    },
+    "switch": {
+      "schedule": {
+        "name": "Morgenbong"
+      }
+    },
+    "time": {
+      "print_time": {
+        "name": "Utskriftstid"
+      }
+    },
+    "todo": {
+      "shopping_list": {
+        "name": "Handleliste"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Fikk ikke kontakt med Bongskriver: {error}"
+    },
+    "invalid_auth": {
+      "message": "Bongskriver avviste API-nøkkelen. Legg inn en ny under Enheter og tjenester."
+    },
+    "command_failed": {
+      "message": "Bongskriver: {error}"
+    },
+    "entry_not_found": {
+      "message": "Fant ingen Bongskriver-oppføring."
+    },
+    "entry_not_loaded": {
+      "message": "Bongskriver er ikke lastet."
+    },
+    "multiple_entries": {
+      "message": "Det finnes flere Bongskriver-servere. Velg hvilken."
+    }
+  },
+  "selector": {
+    "size": {
+      "options": {
+        "vanlig": "Vanlig",
+        "stor": "Stor",
+        "enorm": "Kjempestor"
+      }
+    },
+    "symbol": {
+      "options": {
+        "hjerte": "Hjerte",
+        "stjerne": "Stjerne",
+        "sol": "Sol",
+        "smil": "Smilefjes"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Mandag",
+        "tue": "Tirsdag",
+        "wed": "Onsdag",
+        "thu": "Torsdag",
+        "fri": "Fredag",
+        "sat": "Lørdag",
+        "sun": "Søndag"
+      }
+    }
+  },
+  "services": {
+    "print_note": {
+      "name": "Skriv ut lapp",
+      "description": "Skriver ut en beskjed på Bongskriver med en gang.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bongskriver",
+          "description": "Hvilken server. Trengs bare hvis du har flere."
+        },
+        "text": {
+          "name": "Tekst",
+          "description": "Beskjeden som skal skrives ut."
+        },
+        "title": {
+          "name": "Overskrift",
+          "description": "Valgfri overskrift over teksten."
+        },
+        "size": {
+          "name": "Størrelse",
+          "description": "Tekststørrelse."
+        },
+        "symbol": {
+          "name": "Symbol",
+          "description": "Et symbol over teksten."
+        },
+        "sender": {
+          "name": "Fra",
+          "description": "Hvem lappen er fra."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Endre tidsplan",
+      "description": "Slår automatisk utskrift av eller på, og endrer klokkeslett og ukedager.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bongskriver",
+          "description": "Hvilken server. Trengs bare hvis du har flere."
+        },
+        "enabled": {
+          "name": "På",
+          "description": "Om bongen skal skrives ut automatisk."
+        },
+        "time": {
+          "name": "Klokkeslett",
+          "description": "Når bongen skrives ut."
+        },
+        "days": {
+          "name": "Ukedager",
+          "description": "Hvilke dager bongen skrives ut."
+        }
+      }
+    }
+  }
+}

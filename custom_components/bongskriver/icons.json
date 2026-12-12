@@ -1,0 +1,51 @@
+{
+  "entity": {
+    "button": {
+      "print_receipt": {
+        "default": "mdi:printer"
+      },
+      "print_shopping_list": {
+        "default": "mdi:cart-arrow-down"
+      }
+    },
+    "image": {
+      "last_receipt": {
+        "default": "mdi:receipt-text"
+      }
+    },
+    "sensor": {
+      "next_print": {
+        "default": "mdi:clock-start"
+      },
+      "last_print": {
+        "default": "mdi:receipt-text-check"
+      }
+    },
+    "switch": {
+      "schedule": {
+        "default": "mdi:calendar-clock",
+        "state": {
+          "off": "mdi:calendar-remove"
+        }
+      }
+    },
+    "time": {
+      "print_time": {
+        "default": "mdi:clock-outline"
+      }
+    },
+    "todo": {
+      "shopping_list": {
+        "default": "mdi:cart"
+      }
+    }
+  },
+  "services": {
+    "print_note": {
+      "service": "mdi:note-text"
+    },
+    "set_schedule": {
+      "service": "mdi:calendar-edit"
+    }
+  }
+}

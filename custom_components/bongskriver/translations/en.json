@@ -1,0 +1,216 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Connect to Bongskriver",
+        "description": "The address of the Bongskriver server, e.g. https://bongskriver.halvarp.no.",
+        "data": {
+          "url": "URL",
+          "api_token": "API token",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Including http:// or https://. Defaults to https://.",
+          "api_token": "BONGSKRIVER_TOKEN from /etc/bongskriver.env. Leave empty if the server does not use a token.",
+          "verify_ssl": "Leave off when Caddy uses its local certificate authority (tls internal)."
+        }
+      },
+      "reauth_confirm": {
+        "title": "New API token",
+        "description": "Bongskriver at {url} rejected the API token. Enter the value of BONGSKRIVER_TOKEN on the server.",
+        "data": {
+          "api_token": "API token"
+        }
+      },
+      "reconfigure": {
+        "title": "Change connection",
+        "data": {
+          "url": "URL",
+          "api_token": "API token",
+          "verify_ssl": "Verify SSL certificate"
+        },
+        "data_description": {
+          "url": "Including http:// or https://. Defaults to https://.",
+          "api_token": "BONGSKRIVER_TOKEN from /etc/bongskriver.env. Leave empty if the server does not use a token.",
+          "verify_ssl": "Leave off when Caddy uses its local certificate authority (tls internal)."
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Could not reach Bongskriver. Check the URL and that the server is running.",
+      "invalid_auth": "Bongskriver rejected the API token.",
+      "invalid_url": "Invalid URL.",
+      "not_bongskriver": "The URL responds, but it is not Bongskriver.",
+      "unknown": "Unexpected error. See the log."
+    },
+    "abort": {
+      "already_configured": "This Bongskriver server is already configured.",
+      "reauth_successful": "The API token was updated.",
+      "reconfigure_successful": "The connection was updated."
+    }
+  },
+  "entity": {
+    "binary_sensor": {
+      "connection": {
+        "name": "Connection"
+      },
+      "print_problem": {
+        "name": "Print problem",
+        "state_attributes": {
+          "message": {
+            "name": "Message"
+          }
+        }
+      }
+    },
+    "button": {
+      "print_receipt": {
+        "name": "Print receipt"
+      },
+      "print_shopping_list": {
+        "name": "Print shopping list"
+      }
+    },
+    "image": {
+      "last_receipt": {
+        "name": "Last receipt"
+      }
+    },
+    "sensor": {
+      "next_print": {
+        "name": "Next print"
+      },
+      "last_print": {
+        "name": "Last print",
+        "state_attributes": {
+          "ok": {
+            "name": "Successful"
+          },
+          "message": {
+            "name": "Message"
+          },
+          "source": {
+            "name": "Source"
+          }
+        }
+      }
+    },
+    "switch": {
+      "schedule": {
+        "name": "Morning receipt"
+      }
+    },
+    "time": {
+      "print_time": {
+        "name": "Print time"
+      }
+    },
+    "todo": {
+      "shopping_list": {
+        "name": "Shopping list"
+      }
+    }
+  },
+  "exceptions": {
+    "cannot_connect": {
+      "message": "Could not reach Bongskriver: {error}"
+    },
+    "invalid_auth": {
+      "message": "Bongskriver rejected the API token. Enter a new one under Devices & services."
+    },
+    "command_failed": {
+      "message": "Bongskriver: {error}"
+    },
+    "entry_not_found": {
+      "message": "No Bongskriver entry found."
+    },
+    "entry_not_loaded": {
+      "message": "Bongskriver is not loaded."
+    },
+    "multiple_entries": {
+      "message": "There are several Bongskriver servers. Choose one."
+    }
+  },
+  "selector": {
+    "size": {
+      "options": {
+        "vanlig": "Normal",
+        "stor": "Large",
+        "enorm": "Huge"
+      }
+    },
+    "symbol": {
+      "options": {
+        "hjerte": "Heart",
+        "stjerne": "Star",
+        "sol": "Sun",
+        "smil": "Smiley"
+      }
+    },
+    "days": {
+      "options": {
+        "mon": "Monday",
+        "tue": "Tuesday",
+        "wed": "Wednesday",
+        "thu": "Thursday",
+        "fri": "Friday",
+        "sat": "Saturday",
+        "sun": "Sunday"
+      }
+    }
+  },
+  "services": {
+    "print_note": {
+      "name": "Print note",
+      "description": "Prints a message on Bongskriver right away.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bongskriver",
+          "description": "Which server. Only needed if you have several."
+        },
+        "text": {
+          "name": "Text",
+          "description": "The message to print."
+        },
+        "title": {
+          "name": "Title",
+          "description": "Optional heading above the text."
+        },
+        "size": {
+          "name": "Size",
+          "description": "Text size."
+        },
+        "symbol": {
+          "name": "Symbol",
+          "description": "A symbol above the text."
+        },
+        "sender": {
+          "name": "From",
+          "description": "Who the note is from."
+        }
+      }
+    },
+    "set_schedule": {
+      "name": "Set schedule",
+      "description": "Turns automatic printing on or off, and changes the time and weekdays.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Bongskriver",
+          "description": "Which server. Only needed if you have several."
+        },
+        "enabled": {
+          "name": "Enabled",
+          "description": "Whether the receipt is printed automatically."
+        },
+        "time": {
+          "name": "Time",
+          "description": "When the receipt is printed."
+        },
+        "days": {
+          "name": "Weekdays",
+          "description": "Which days the receipt is printed."
+        }
+      }
+    }
+  }
+}
